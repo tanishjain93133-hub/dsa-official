@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate, max-age=0" />
+    <meta http-equiv="Pragma" content="no-cache" />
+    <meta http-equiv="Expires" content="0" />
+    <title>Projects Portfolio | DSA | Dhwanish Shah Architects & Interiors</title>
+    
+    <!-- Prefetch for rapid assets retrieval -->
+    <link rel="preconnect" href="https://images.unsplash.com" />
+    <link rel="preconnect" href="https://lh3.googleusercontent.com" />
+    
+    <!-- Tailwind CSS v4 Browser CDN -->
+    <script src="https://unpkg.com/@tailwindcss/browser@4"></script>
+    
+    <!-- Custom precompiled and layout-specific styles -->
+    <link rel="stylesheet" href="portfolio.css" />
+  </head>
+  
+  <body class="bg-black text-white font-sans overflow-x-hidden antialiased select-none no-scrollbar">
+    
+    <!-- Transparent to Solid Luxury Navbar -->
+    <header id="navbar" class="fixed top-0 left-0 w-full z-50 py-6 px-6 lg:px-16 flex items-center justify-between transition-all duration-500 bg-transparent border-b border-transparent">
+      <!-- Minimalist Logo -->
+      <a href="https://dsa-architects-and-interiors.vercel.app/" class="flex flex-col select-none group">
+        <span class="text-white font-display font-bold text-2xl tracking-[0.15em] leading-none transition-colors group-hover:text-neon-cyan duration-500">DSA</span>
+        <span class="text-[7px] text-white/50 tracking-[0.3em] uppercase mt-1">Dhwanish Shah</span>
+      </a>
+      
+      <!-- Desktop Navigation Menu -->
+      <nav class="hidden md:flex items-center gap-10 text-[10px] tracking-[0.25em] font-bold uppercase">
+        <a href="https://dsa-architects-and-interiors.vercel.app/" class="text-white/60 hover:text-white transition-all duration-300">Home</a>
+        <a href="https://dsa-architects-and-interiors.vercel.app/about" class="text-white/60 hover:text-white transition-all duration-300">About</a>
+        <a href="index.html" class="text-neon-cyan relative after:absolute after:-bottom-2 after:left-0 after:w-full after:h-[1px] after:bg-neon-cyan">Projects</a>
+        <a href="https://dsa-architects-and-interiors.vercel.app/testimonials" class="text-white/60 hover:text-white transition-all duration-300">Testimonials</a>
+        <a href="https://dsa-architects-and-interiors.vercel.app/#lights" class="text-white/60 hover:text-white transition-all duration-300">Lights</a>
+        <a href="https://dsa-architects-and-interiors.vercel.app/#contact" class="text-white/60 hover:text-white transition-all duration-300">Contact Us</a>
+      </nav>
+      
+      <!-- Mobile Menu Button -->
+      <button id="mobile-menu-btn" class="md:hidden flex flex-col justify-between w-6 h-4 group cursor-pointer" aria-label="Toggle menu">
+        <span class="w-full h-[1px] bg-white transition-all duration-300"></span>
+        <span class="w-full h-[1px] bg-white transition-all duration-300"></span>
+        <span class="w-full h-[1px] bg-white transition-all duration-300"></span>
+      </button>
+    </header>
+
+    <!-- Mobile Navigation Drawer Overlay -->
+    <div id="mobile-menu-drawer" class="fixed inset-0 bg-black/98 z-45 flex flex-col items-center justify-center gap-8 text-[13px] tracking-[0.3em] font-bold uppercase transition-all duration-500 transform translate-x-full md:hidden">
+      <a href="https://dsa-architects-and-interiors.vercel.app/" class="text-white/60 hover:text-white transition-all duration-300 mobile-nav-link">Home</a>
+      <a href="https://dsa-architects-and-interiors.vercel.app/about" class="text-white/60 hover:text-white transition-all duration-300 mobile-nav-link">About</a>
+      <a href="index.html" class="text-neon-cyan mobile-nav-link">Projects</a>
+      <a href="https://dsa-architects-and-interiors.vercel.app/testimonials" class="text-white/60 hover:text-white transition-all duration-300 mobile-nav-link">Testimonials</a>
+      <a href="https://dsa-architects-and-interiors.vercel.app/#lights" class="text-white/60 hover:text-white transition-all duration-300 mobile-nav-link">Lights</a>
+      <a href="https://dsa-architects-and-interiors.vercel.app/#contact" class="text-white/60 hover:text-white transition-all duration-300 mobile-nav-link">Contact Us</a>
+    </div>
+    
+    <!-- Hero Showcase Section -->
+    <section class="relative h-screen flex flex-col lg:flex-row overflow-hidden bg-[#050505] select-none">
+      
+      <!-- Decorative left vertical border bar -->
+      <div class="hidden lg:flex flex-col items-center justify-end pb-12 w-24 border-r border-white/5 relative z-30">
+        <div class="w-[1px] h-64 bg-gradient-to-t from-neon-cyan/50 to-transparent"></div>
+      </div>
+      
+      <!-- Narrative/Hero description text -->
+      <div class="flex-1 flex flex-col justify-center px-6 lg:px-20 relative z-20 pt-20 lg:pt-0">
+        <div class="animate-[fadeInUp_1.2s_ease-out]">
+          <span class="text-neon-cyan text-[10px] font-bold tracking-[0.5em] mb-8 block uppercase border-l-2 border-neon-cyan pl-4">
+            Complete project DSA
+          </span>
+          <div class="relative">
+            <h1 class="text-6xl md:text-8xl lg:text-[110px] font-sans font-bold text-white leading-[0.9] tracking-tighter mb-10">
+              PROJECTS
+            </h1>
+            <div class="absolute -top-10 -left-6 text-[150px] font-bold opacity-[0.05] select-none pointer-events-none text-white whitespace-nowrap">
+              PROJECTS
+            </div>
+          </div>
+          <p class="text-white/80 text-base md:text-lg max-w-md leading-relaxed font-light mb-12 border-l border-white/10 pl-8">
+            A collection of architectural narratives that redefine modern living through timeless aesthetics and meticulous spatial planning.
+          </p>
+          <div class="flex items-center gap-8 lg:gap-10 text-[11px] tracking-[0.4em] font-bold uppercase">
+            <a href="https://www.instagram.com/dsa.architects.and.interiors" target="_blank" rel="noopener noreferrer" class="text-white/80 hover:text-white transition-all duration-500 hover:scale-105">Instagram</a>
+            <span class="w-10 h-[1px] bg-white/10"></span>
+            <a href="https://www.facebook.com/dsa.architects.and.interiors" target="_blank" rel="noopener noreferrer" class="text-white/80 hover:text-white transition-all duration-500 hover:scale-105">Facebook</a>
+            <span class="w-10 h-[1px] bg-white/10"></span>
+            <a href="https://www.linkedin.com/company/dsa-architects-interiors/?viewAsMember=true" target="_blank" rel="noopener noreferrer" class="text-white/80 hover:text-white transition-all duration-500 hover:scale-105">LinkedIn</a>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Right image showcase panel (desktop) -->
+      <div class="hidden lg:block lg:w-[45%] relative overflow-hidden group">
+        <div class="w-full h-full animate-[scaleFadeIn_2s_ease-out]">
+          <img src="https://lh3.googleusercontent.com/d/151kmI4LQypjKjzhQatTQCO-aAXyGuBhE" alt="Architectural Masterpiece" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-[3s]" loading="eager" />
+          <div class="absolute inset-0 bg-gradient-to-l from-transparent via-transparent to-[#050505]"></div>
+        </div>
+        <div class="absolute bottom-20 left-0 translate-x-[-50%] z-30 flex flex-col items-center">
+          <span class="text-[120px] font-bold text-white/10 leading-none select-none">01</span>
+          <div class="w-20 h-[2px] bg-neon-cyan"></div>
+        </div>
+      </div>
+      
+      <!-- Mobile Background image fallback -->
+      <div class="lg:hidden absolute inset-0 -z-10 opacity-30 select-none">
+        <img src="https://lh3.googleusercontent.com/d/151kmI4LQypjKjzhQatTQCO-aAXyGuBhE" alt="Mobile Background" class="w-full h-full object-cover" />
+        <div class="absolute inset-0 bg-gradient-to-b from-black via-black/80 to-black"></div>
+      </div>
+      
+      <!-- Architecture details badge bottom-right -->
+      <div class="absolute bottom-10 right-10 flex items-center gap-6 opacity-40 select-none animate-[fadeIn_2s_ease-out_1s_both]">
+        <span class="text-[9px] tracking-[0.5em] text-white/70 uppercase">Architecture Hero 02</span>
+        <div class="w-16 h-[1px] bg-white/20"></div>
+      </div>
+    </section>
+
+    <!-- Categories Grid / Spheres Selection Section -->
+    <section class="bg-black pt-16 pb-6 border-b border-white/5 relative overflow-hidden select-none">
+      <!-- Glow ambient backdrops -->
+      <div class="absolute top-0 left-0 w-full h-full pointer-events-none opacity-20">
+        <div class="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] bg-neon-cyan/20 rounded-full blur-[120px] animate-pulse"></div>
+        <div class="absolute bottom-[-10%] right-[-10%] w-[40%] h-[40%] bg-electric-purple/10 rounded-full blur-[120px] animate-pulse [animation-delay:700ms]"></div>
+      </div>
+      
+      <div class="max-w-7xl mx-auto px-6 relative z-10">
+        <div class="text-center mb-8">
+          <span class="text-neon-cyan text-[10px] font-black tracking-[1em] uppercase block mb-3 animate-[pulse_3s_infinite]">Discovery</span>
+          <h2 class="text-white text-3xl md:text-5xl font-display font-thin tracking-widest uppercase">
+            Project <span class="text-gradient font-bold">Spheres</span>
+          </h2>
+        </div>
+        
+        <!-- Interactive Category Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8">
+          
+          <!-- ALL category button -->
+          <div class="category-card" data-category="All">
+            <img src="https://lh3.googleusercontent.com/d/151kmI4LQypjKjzhQatTQCO-aAXyGuBhE" alt="All" class="absolute inset-0 w-full h-full object-cover object-top transition-all duration-1000 group-hover:scale-110" loading="lazy" />
+            <div class="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent"></div>
+            <div class="absolute inset-0 transition-opacity duration-1000 bg-neon-cyan/10 opacity-0 group-hover:opacity-100"></div>
+            <div class="absolute inset-0 p-8 flex flex-col justify-end">
+              <div class="flex flex-col gap-2 transition-all">
+                <span class="category-sub text-[9px] font-black tracking-[0.4em] uppercase">Complete 01</span>
+                <h3 class="text-3xl font-display font-medium text-white tracking-tight leading-tight">All</h3>
+              </div>
+              <div class="category-bar w-0 h-[2px] bg-neon-cyan mt-4 transition-all duration-700 group-hover:w-full"></div>
+            </div>
+            <div class="checkmark-circle hidden">
+              <div class="absolute top-6 right-6 w-10 h-10 bg-neon-cyan text-black rounded-full flex items-center justify-center shadow-[0_0_20px_rgba(0,240,255,0.5)] z-20">
+                <div class="w-4 h-4 border-b-2 border-r-2 border-black rotate-45 mb-1"></div>
+              </div>
+            </div>
+            <div class="absolute top-4 left-6 text-9xl font-black text-white/5 select-none pointer-events-none group-hover:text-white/10 transition-all">01</div>
+          </div>
+          
+          <!-- RESIDENTIAL category button -->
+          <div class="category-card" data-category="Residential">
+            <img src="https://lh3.googleusercontent.com/d/1zaZHAGa2m57NF8IZXKgQfkCN6--SVy3I" alt="Residential" class="absolute inset-0 w-full h-full object-cover object-top transition-all duration-1000 group-hover:scale-110" loading="lazy" />
+            <div class="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent"></div>
+            <div class="absolute inset-0 transition-opacity duration-1000 bg-neon-cyan/10 opacity-0 group-hover:opacity-100"></div>
+            <div class="absolute inset-0 p-8 flex flex-col justify-end">
+              <div class="flex flex-col gap-2 transition-all">
+                <span class="category-sub text-[9px] font-black tracking-[0.4em] uppercase">Living 02</span>
+                <h3 class="text-3xl font-display font-medium text-white tracking-tight leading-tight">Residential</h3>
+              </div>
+              <div class="category-bar w-0 h-[2px] bg-neon-cyan mt-4 transition-all duration-700 group-hover:w-full"></div>
+            </div>
+            <div class="checkmark-circle hidden">
+              <div class="absolute top-6 right-6 w-10 h-10 bg-neon-cyan text-black rounded-full flex items-center justify-center shadow-[0_0_20px_rgba(0,240,255,0.5)] z-20">
+                <div class="w-4 h-4 border-b-2 border-r-2 border-black rotate-45 mb-1"></div>
+              </div>
+            </div>
+            <div class="absolute top-4 left-6 text-9xl font-black text-white/5 select-none pointer-events-none group-hover:text-white/10 transition-all">02</div>
+          </div>
+
+          <!-- COMMERCIAL category button -->
+          <div class="category-card" data-category="Commercial">
+            <img src="https://lh3.googleusercontent.com/d/1lT_rM9G9pB9t4vHywDCfQy7h5OHwJM41" alt="Commercial" class="absolute inset-0 w-full h-full object-cover object-top transition-all duration-1000 group-hover:scale-110" loading="lazy" />
+            <div class="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent"></div>
+            <div class="absolute inset-0 transition-opacity duration-1000 bg-neon-cyan/10 opacity-0 group-hover:opacity-100"></div>
+            <div class="absolute inset-0 p-8 flex flex-col justify-end">
+              <div class="flex flex-col gap-2 transition-all">
+                <span class="category-sub text-[9px] font-black tracking-[0.4em] uppercase">Luxe Retail 03</span>
+                <h3 class="text-3xl font-display font-medium text-white tracking-tight leading-tight">Commercial</h3>
+              </div>
+              <div class="category-bar w-0 h-[2px] bg-neon-cyan mt-4 transition-all duration-700 group-hover:w-full"></div>
+            </div>
+            <div class="checkmark-circle hidden">
+              <div class="absolute top-6 right-6 w-10 h-10 bg-neon-cyan text-black rounded-full flex items-center justify-center shadow-[0_0_20px_rgba(0,240,255,0.5)] z-20">
+                <div class="w-4 h-4 border-b-2 border-r-2 border-black rotate-45 mb-1"></div>
+              </div>
+            </div>
+            <div class="absolute top-4 left-6 text-9xl font-black text-white/5 select-none pointer-events-none group-hover:text-white/10 transition-all">03</div>
+          </div>
+
+          <!-- DOME GALLERY category button -->
+          <div class="category-card" data-category="Dome Gallery">
+            <img src="https://lh3.googleusercontent.com/d/1XibxVzxzjgvmI85XDUywtUpJTUus7bzM" alt="Dome Gallery" class="absolute inset-0 w-full h-full object-cover object-top transition-all duration-1000 group-hover:scale-110" loading="lazy" />
+            <div class="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent"></div>
+            <div class="absolute inset-0 transition-opacity duration-1000 bg-neon-cyan/10 opacity-0 group-hover:opacity-100"></div>
+            <div class="absolute inset-0 p-8 flex flex-col justify-end">
+              <div class="flex flex-col gap-2 transition-all">
+                <span class="category-sub text-[9px] font-black tracking-[0.4em] uppercase">Concept 04</span>
+                <h3 class="text-3xl font-display font-medium text-white tracking-tight leading-tight">Dome Gallery</h3>
+              </div>
+              <div class="category-bar w-0 h-[2px] bg-neon-cyan mt-4 transition-all duration-700 group-hover:w-full"></div>
+            </div>
+            <div class="checkmark-circle hidden">
+              <div class="absolute top-6 right-6 w-10 h-10 bg-neon-cyan text-black rounded-full flex items-center justify-center shadow-[0_0_20px_rgba(0,240,255,0.5)] z-20">
+                <div class="w-4 h-4 border-b-2 border-r-2 border-black rotate-45 mb-1"></div>
+              </div>
+            </div>
+            <div class="absolute top-4 left-6 text-9xl font-black text-white/5 select-none pointer-events-none group-hover:text-white/10 transition-all">04</div>
+          </div>
+          
+        </div>
+      </div>
+    </section>
+
+    <!-- Scroll anchor point for filters -->
+    <div id="project-results" class="scroll-mt-24"></div>
+
+    <!-- Active Portfolio Dynamic Results Section -->
+    <div id="portfolio-results-container"></div>
+    
+    <!-- Floating GLOW backdrops -->
+    <div class="fixed -top-1/4 -left-1/4 w-1/2 h-1/2 bg-neon-cyan/5 rounded-full blur-[150px] pointer-events-none z-0"></div>
+    <div class="fixed -bottom-1/4 -right-1/4 w-1/2 h-1/2 bg-electric-purple/5 rounded-full blur-[150px] pointer-events-none z-0"></div>
+    
+    <!-- Luxury Dark Footer -->
+    <footer class="bg-black py-16 px-6 lg:px-16 border-t border-white/5 text-white/50 text-[10px] tracking-[0.2em] font-bold uppercase relative z-30 select-none">
+      <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-8">
+        <div class="flex flex-col items-center md:items-start gap-1 select-none">
+          <span class="text-white text-base tracking-[0.15em] font-display">DSA</span>
+          <span class="text-[7px] text-white/30 tracking-[0.25em]">© 2026 Dhwanish Shah Architects & Interiors. All rights reserved.</span>
+        </div>
+        <div class="flex items-center gap-8">
+          <a href="https://dsa-architects-and-interiors.vercel.app/" class="hover:text-white transition-colors duration-300">Home</a>
+          <a href="https://dsa-architects-and-interiors.vercel.app/about" class="hover:text-white transition-colors duration-300">About</a>
+          <a href="index.html" class="text-white hover:text-white transition-colors duration-300">Projects</a>
+          <a href="https://dsa-architects-and-interiors.vercel.app/#contact" class="hover:text-white transition-colors duration-300">Contact</a>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Custom CSS Animation definitions -->
+    <style>
+      @keyframes fadeInUp {
+        from {
+          opacity: 0;
+          transform: translateY(50px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      @keyframes scaleFadeIn {
+        from {
+          opacity: 0;
+          transform: scale(1.1);
+        }
+        to {
+          opacity: 1;
+          transform: scale(1);
+        }
+      }
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+        }
+        to {
+          opacity: 0.4;
+        }
+      }
+    </style>
+
+    <!-- Custom modular JS script containing data and layout renderers -->
+    <script src="portfolio.js"></script>
+
+    <!-- Mobile Drawer Menu handler -->
+    <script>
+      const menuBtn = document.getElementById("mobile-menu-btn");
+      const drawer = document.getElementById("mobile-menu-drawer");
+      const drawerLinks = document.querySelectorAll(".mobile-nav-link");
+
+      function toggleMenu() {
+        const spans = menuBtn.querySelectorAll("span");
+        if (drawer.classList.contains("translate-x-full")) {
+          // Open menu
+          drawer.classList.remove("translate-x-full");
+          drawer.classList.add("translate-x-0");
+          spans[0].style.transform = "rotate(45deg) translate(5px, 5px)";
+          spans[1].style.opacity = "0";
+          spans[2].style.transform = "rotate(-45deg) translate(5px, -5px)";
+        } else {
+          // Close menu
+          drawer.classList.add("translate-x-full");
+          drawer.classList.remove("translate-x-0");
+          spans[0].style.transform = "none";
+          spans[1].style.opacity = "1";
+          spans[2].style.transform = "none";
+        }
+      }
+
+      menuBtn.addEventListener("click", toggleMenu);
+      drawerLinks.forEach(link => link.addEventListener("click", toggleMenu));
+    </script>
+  </body>
+</html>
