@@ -309,5 +309,32 @@
       menuBtn.addEventListener("click", toggleMenu);
       drawerLinks.forEach(link => link.addEventListener("click", toggleMenu));
     </script>
+
+    <!-- Full-screen Project Gallery Modal -->
+    <div id="project-gallery-modal" class="fixed inset-0 bg-black z-50 overflow-y-auto hidden opacity-0 transition-opacity duration-500 select-none">
+      <!-- Header / Navigation -->
+      <header class="sticky top-0 left-0 w-full py-6 px-6 lg:px-16 flex items-center justify-between bg-black/80 backdrop-blur-md border-b border-white/5 z-55">
+        <button onclick="closeProjectGallery()" class="flex items-center gap-3 text-white/70 hover:text-white text-[10px] tracking-[0.2em] font-bold uppercase transition-colors duration-300 cursor-pointer">
+          <span class="text-lg">←</span> Back to Projects
+        </button>
+        <div class="text-[10px] tracking-[0.2em] font-bold uppercase text-white/50" id="modal-project-category">Residential</div>
+      </header>
+
+      <!-- Modal Content -->
+      <main class="max-w-7xl mx-auto px-6 py-16">
+        <div class="text-center mb-16">
+          <span class="text-neon-cyan text-[10px] font-black tracking-[0.5em] uppercase block mb-3">Gallery Showcase</span>
+          <h2 class="text-white text-4xl md:text-6xl font-display font-thin tracking-tight uppercase" id="modal-project-title">Project Title</h2>
+          <p class="text-white/60 text-sm leading-relaxed max-w-2xl mx-auto mt-6 font-light" id="modal-project-desc">
+            A detailed visual showcase of spatial harmony and bespoke fittings.
+          </p>
+        </div>
+
+        <!-- Gallery Grid (Chroma Grid style) -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="modal-gallery-grid">
+          <!-- Dynamically filled with images -->
+        </div>
+      </main>
+    </div>
   </body>
 </html>

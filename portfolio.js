@@ -715,9 +715,9 @@ function renderPortfolioContent() {
                     ${proj.description || "Redefining contemporary living through an uncompromising commitment to structural integrity and spatial harmony. This project stands as a testament to the DSA design philosophy."}
                   </p>
                   <div class="flex gap-6">
-                    <a href="https://dsa-architects-and-interiors.vercel.app/project/${proj.id}" target="_blank" rel="noopener noreferrer" class="px-10 py-4 rounded-full bg-white text-obsidian text-[10px] font-bold tracking-widest uppercase hover:bg-neon-cyan transition-all duration-300">
+                    <button onclick="openProjectGallery('${proj.id}')" class="px-10 py-4 rounded-full bg-white text-obsidian text-[10px] font-bold tracking-widest uppercase hover:bg-neon-cyan transition-all duration-300 cursor-pointer">
                       View Project Gallery
-                    </a>
+                    </button>
                   </div>
                 </div>
 
@@ -751,3 +751,166 @@ document.addEventListener("DOMContentLoaded", () => {
   setupFilters();
   renderPortfolioContent();
 });
+
+// Map projects to their unique sub-images from the 41 custom links
+const projectSubImages = {
+  "comm-dsa-04": [
+    "https://lh3.googleusercontent.com/d/1Jm0ZUy_oREO0t6ttfPWcnmf5jSZuWpvF",
+    "https://lh3.googleusercontent.com/d/1yNArVeNijD0ZdMs_b6gVzA4cDGZQrNDa",
+    "https://lh3.googleusercontent.com/d/1BFzYFW7w2D_fSzHxGGXC0jP_9NLJ1k0O",
+    "https://lh3.googleusercontent.com/d/1CkRmnq0K-ewBzy-uuVEjirTl0h6cE7BW"
+  ],
+  "res-dsa-02": [
+    "https://lh3.googleusercontent.com/d/1yNArVeNijD0ZdMs_b6gVzA4cDGZQrNDa",
+    "https://lh3.googleusercontent.com/d/1NPceFslGWT3fUyWn6AGSqGJPxh0a4j1A",
+    "https://lh3.googleusercontent.com/d/1O5txCTxKc9EoSV62XE9b09ds8eZtQ61r",
+    "https://lh3.googleusercontent.com/d/1QD35D6_0pT2a_j9vYk2IO5-BhrRbXrwc"
+  ],
+  "res-dsa-10": [
+    "https://lh3.googleusercontent.com/d/1BFzYFW7w2D_fSzHxGGXC0jP_9NLJ1k0O",
+    "https://lh3.googleusercontent.com/d/1gtqBoeZxA4aXSYVrnm_ldNO2G0aOFjhJ",
+    "https://lh3.googleusercontent.com/d/16eaYwux7n_VlwXTQR_fu8tskpw3jWwnD",
+    "https://lh3.googleusercontent.com/d/1iOJPcTZWDkzZBs0jb1jNwOrGRley_zeQ"
+  ],
+  "comm-dsa-06": [
+    "https://lh3.googleusercontent.com/d/1CkRmnq0K-ewBzy-uuVEjirTl0h6cE7BW",
+    "https://lh3.googleusercontent.com/d/1GqZsuB4FzUy9H9QA2Cnm0_ZPTsVWxnhs",
+    "https://lh3.googleusercontent.com/d/1bQaYUlnqM_dPlHGV4XSVuWHgsiwWkvKJ",
+    "https://lh3.googleusercontent.com/d/1x4dXgc6hRFY3orI353oZn6N5aqjmkWRt"
+  ],
+  "comm-dsa-01": [
+    "https://lh3.googleusercontent.com/d/1NPceFslGWT3fUyWn6AGSqGJPxh0a4j1A",
+    "https://lh3.googleusercontent.com/d/1BARiFPF1WqG6Gn9NG_aY6jQQ3LLCGsNV",
+    "https://lh3.googleusercontent.com/d/1BNBKIOSfwDEegRlGUvlblYBZr-DZIuWB",
+    "https://lh3.googleusercontent.com/d/1YRacy3CF6ZIjb3PAPMFWdHpSqILycUCs"
+  ],
+  "res-dsa-04": [
+    "https://lh3.googleusercontent.com/d/1O5txCTxKc9EoSV62XE9b09ds8eZtQ61r",
+    "https://lh3.googleusercontent.com/d/1YdIQs-ELSXFpj8ZScb6cQejOWT92J_uQ",
+    "https://lh3.googleusercontent.com/d/1aCHCMZzRq3yWKp1t2lsYUQoB8VAD9uTf",
+    "https://lh3.googleusercontent.com/d/1kBeDniq8YscJ_Y9hrfeT9AmRP1-FFg5b"
+  ],
+  "comm-dsa-02": [
+    "https://lh3.googleusercontent.com/d/1QD35D6_0pT2a_j9vYk2IO5-BhrRbXrwc",
+    "https://lh3.googleusercontent.com/d/1GTD1Ig-eWLW41JgPIFW94QHH3sBOX6gb",
+    "https://lh3.googleusercontent.com/d/1QtyrH4BL03_19HDNi4U5L8jdjWxbGmqG",
+    "https://lh3.googleusercontent.com/d/1-o6huBAqCozx-bFOjuEzIhXETffgXmpO"
+  ],
+  "res-dsa-06": [
+    "https://lh3.googleusercontent.com/d/1gtqBoeZxA4aXSYVrnm_ldNO2G0aOFjhJ",
+    "https://lh3.googleusercontent.com/d/1YKi3G5pqqWpgkGck8vVD5lvCX6foAyHp",
+    "https://lh3.googleusercontent.com/d/1oEXKw7H8EYCLaSppcS6RwI3cPr16_cPi",
+    "https://lh3.googleusercontent.com/d/14gq8RjKzOQX5GoDxZOu1LYdaitbyFaqT"
+  ],
+  "res-dsa-01": [
+    "https://lh3.googleusercontent.com/d/16eaYwux7n_VlwXTQR_fu8tskpw3jWwnD",
+    "https://lh3.googleusercontent.com/d/1M7c0BZg5Nbhje6pCXcx6ArpwXfzrfpW8",
+    "https://lh3.googleusercontent.com/d/1Tzq0ooCQnYLh-F6ns11Wfy1QK7K3W0jh",
+    "https://lh3.googleusercontent.com/d/1H6q1qNWQHacRX-hMgou8B1FiWhRQChA9"
+  ],
+  "comm-dsa-05": [
+    "https://lh3.googleusercontent.com/d/1iOJPcTZWDkzZBs0jb1jNwOrGRley_zeQ",
+    "https://lh3.googleusercontent.com/d/1U7YxzdLn1xQcth_3bK9aNjKxS9XHEMJ9",
+    "https://lh3.googleusercontent.com/d/1Vr36TSJPInbGPkPCG5a42anV8U1T2vBD",
+    "https://lh3.googleusercontent.com/d/1iQmVJffURWt36pHSEUDtBVea6DohwNui"
+  ],
+  "res-dsa-08": [
+    "https://lh3.googleusercontent.com/d/1GqZsuB4FzUy9H9QA2Cnm0_ZPTsVWxnhs",
+    "https://lh3.googleusercontent.com/d/1f9c0oNatpygcipVjuBuTEn6JukHXPiXT",
+    "https://lh3.googleusercontent.com/d/1fQxUcOX6Xya8S1QgM-SEPknvST3Z-XPV",
+    "https://lh3.googleusercontent.com/d/1jyyq5qsWmffsEPw3XTZ3n0zscrWFS9zh"
+  ],
+  "res-dsa-07": [
+    "https://lh3.googleusercontent.com/d/1bQaYUlnqM_dPlHGV4XSVuWHgsiwWkvKJ",
+    "https://lh3.googleusercontent.com/d/1A7n2KoNaNadZKVmfg8rAfJLm45iip4Ki",
+    "https://lh3.googleusercontent.com/d/1FpP771cL8vy2eMZZwTwtBGFve-Ip_sGU",
+    "https://lh3.googleusercontent.com/d/1VmORiXXnSwLwAMa6ZFZNUyFSeODRuJvZ"
+  ],
+  "res-dsa-05": [
+    "https://lh3.googleusercontent.com/d/1x4dXgc6hRFY3orI353oZn6N5aqjmkWRt",
+    "https://lh3.googleusercontent.com/d/171SnLPC_GUIrhMmM6BCgfkuJMfys8lk2",
+    "https://lh3.googleusercontent.com/d/1H7X58kIgkQM3zwNZzYLGPVohM5Qn6rDF",
+    "https://lh3.googleusercontent.com/d/1I1tNxTFDiQBuwwHXkVgiXkW49FhAouQp"
+  ],
+  "res-dsa-09": [
+    "https://lh3.googleusercontent.com/d/1BARiFPF1WqG6Gn9NG_aY6jQQ3LLCGsNV",
+    "https://lh3.googleusercontent.com/d/1o0tS_P7X-gLPiw1Hix4gZd9rg3i1AZLC",
+    "https://lh3.googleusercontent.com/d/1Jm0ZUy_oREO0t6ttfPWcnmf5jSZuWpvF",
+    "https://lh3.googleusercontent.com/d/1yNArVeNijD0ZdMs_b6gVzA4cDGZQrNDa"
+  ],
+  "comm-dsa-07": [
+    "https://lh3.googleusercontent.com/d/1BNBKIOSfwDEegRlGUvlblYBZr-DZIuWB",
+    "https://lh3.googleusercontent.com/d/1BFzYFW7w2D_fSzHxGGXC0jP_9NLJ1k0O",
+    "https://lh3.googleusercontent.com/d/1CkRmnq0K-ewBzy-uuVEjirTl0h6cE7BW",
+    "https://lh3.googleusercontent.com/d/1NPceFslGWT3fUyWn6AGSqGJPxh0a4j1A"
+  ]
+};
+
+// Modal Operations
+function openProjectGallery(projId) {
+  const proj = projects.find(p => p.id === projId);
+  if (!proj) return;
+
+  const modal = document.getElementById("project-gallery-modal");
+  const title = document.getElementById("modal-project-title");
+  const category = document.getElementById("modal-project-category");
+  const desc = document.getElementById("modal-project-desc");
+  const grid = document.getElementById("modal-gallery-grid");
+
+  title.innerText = proj.alt;
+  category.innerText = proj.category;
+  desc.innerText = proj.description || "A detailed visual showcase of spatial harmony and bespoke fittings.";
+
+  // Retrieve gallery images (fallback to default set if none found)
+  const images = projectSubImages[projId] || [proj.src];
+
+  grid.innerHTML = images.map((img, idx) => `
+    <div class="chroma-card relative group rounded-[20px] overflow-hidden border border-white/10 aspect-[4/5] opacity-0 translate-y-10 transition-all duration-[0.8s] gallery-image-card">
+      <div class="chroma-img-wrapper w-full h-full p-0">
+        <!-- Google drive high performance src -->
+        <img src="${img}" alt="${proj.alt} ${idx + 1}" class="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105" referrerpolicy="no-referrer">
+      </div>
+      <div class="absolute bottom-6 left-6 z-30 opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+        <span class="text-[10px] tracking-[0.25em] font-black uppercase text-neon-cyan">${proj.category}</span>
+        <h4 class="text-xl font-display font-medium text-white tracking-tight mt-1">${proj.alt} 0${idx + 1}</h4>
+      </div>
+      <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 z-20 pointer-events-none"></div>
+    </div>
+  `).join('');
+
+  // Open modal animation
+  modal.classList.remove("hidden");
+  setTimeout(() => {
+    modal.classList.remove("opacity-0");
+    modal.classList.add("opacity-100");
+  }, 16);
+
+  // Scroll lock
+  document.body.classList.add("dg-scroll-lock");
+
+  // Trigger grid cards slide-in transitions
+  setTimeout(() => {
+    const cards = grid.querySelectorAll(".gallery-image-card");
+    cards.forEach((card, idx) => {
+      setTimeout(() => {
+        card.classList.remove("opacity-0", "translate-y-10");
+        card.classList.add("opacity-100", "translate-y-0");
+      }, idx * 100);
+    });
+  }, 300);
+}
+
+function closeProjectGallery() {
+  const modal = document.getElementById("project-gallery-modal");
+  
+  // Close modal animation
+  modal.classList.remove("opacity-100");
+  modal.classList.add("opacity-0");
+  
+  setTimeout(() => {
+    modal.classList.add("hidden");
+  }, 500);
+
+  // Restore scroll
+  document.body.classList.remove("dg-scroll-lock");
+}
