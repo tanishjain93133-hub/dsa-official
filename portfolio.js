@@ -1,3 +1,16 @@
+// Google Drive cookieless url helpers
+function Es(url) {
+  if (!url) return "";
+  const regExp = /(?:id=|\/d\/|file\/d\/)([\w-]{25,50})/;
+  const match = url.match(regExp);
+  return (match && match[1]) ? match[1] : "";
+}
+
+function formatGoogleDriveUrl(url) {
+  const id = Es(url);
+  return id ? `https://drive.google.com/thumbnail?id=${id}&sz=w1200` : url;
+}
+
 // Projects Data
 const projects = [
   {
@@ -253,6 +266,7 @@ function generateSphereCoordinates(imagesList, segmentsCount = 28) {
     let src = typeof img === 'string' ? img : (img.src || '');
     let alt = typeof img === 'string' ? '' : (img.alt || '');
     if (!src) return;
+    src = formatGoogleDriveUrl(src);
     const key = src.trim().toLowerCase();
     if (!uniqueImages.has(key)) {
       uniqueImages.set(key, { src, alt });
@@ -701,7 +715,7 @@ function renderPortfolioContent() {
                   <!-- Image placeholder with slick dark gradient underneath -->
                   <div class="absolute inset-0 bg-gradient-to-tr from-black/80 via-neutral-900/50 to-black/80 z-0"></div>
                   
-                  <img src="${proj.src}" alt="${proj.alt}" class="w-full h-full object-cover object-top transition-all duration-1000 group-hover:scale-110 relative z-10" loading="lazy" decoding="async">
+                  <img src="${formatGoogleDriveUrl(proj.src)}" alt="${proj.alt}" class="w-full h-full object-cover object-top transition-all duration-1000 group-hover:scale-110 relative z-10" loading="lazy" decoding="async">
                   
                   <!-- Glowing hover border inside -->
                   <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 z-20 pointer-events-none"></div>
@@ -868,7 +882,7 @@ function openProjectGallery(projId) {
     <div class="chroma-card relative group rounded-[20px] overflow-hidden border border-white/10 aspect-[4/5] opacity-0 translate-y-10 transition-all duration-[0.8s] gallery-image-card">
       <div class="chroma-img-wrapper w-full h-full p-0">
         <!-- Google drive high performance src -->
-        <img src="${img}" alt="${proj.alt} ${idx + 1}" class="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105" referrerpolicy="no-referrer">
+        <img src="${formatGoogleDriveUrl(img)}" alt="${proj.alt} ${idx + 1}" class="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105" referrerpolicy="no-referrer">
       </div>
       <div class="absolute bottom-6 left-6 z-30 opacity-0 group-hover:opacity-100 transition-opacity duration-500">
         <span class="text-[10px] tracking-[0.25em] font-black uppercase text-neon-cyan">${proj.category}</span>
