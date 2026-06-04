@@ -22,7 +22,7 @@ const projects = [
   },
   {
     id: "res-dsa-02",
-    src: "https://lh3.googleusercontent.com/d/1yNArVeNijD0ZdMs_b6gVzA4cDGZQrNDa",
+    src: "https://lh3.googleusercontent.com/d/1EsMLe08jkprzx3ZDo1GAcmzZH3N-Frpp",
     alt: "The White House",
     category: "Residential",
     description: "The White House is a modern architectural masterpiece featuring clean lines, minimal aesthetics, and functional design tailored for luxury living."
@@ -123,7 +123,7 @@ const projects = [
 // Dome Gallery Images (Extracting unique Google drive links from original source)
 const domeImages = [
   "https://lh3.googleusercontent.com/d/1Jm0ZUy_oREO0t6ttfPWcnmf5jSZuWpvF",
-  "https://lh3.googleusercontent.com/d/1yNArVeNijD0ZdMs_b6gVzA4cDGZQrNDa",
+  "https://lh3.googleusercontent.com/d/1EsMLe08jkprzx3ZDo1GAcmzZH3N-Frpp",
   "https://lh3.googleusercontent.com/d/1BFzYFW7w2D_fSzHxGGXC0jP_9NLJ1k0O",
   "https://lh3.googleusercontent.com/d/1CkRmnq0K-ewBzy-uuVEjirTl0h6cE7BW",
   "https://lh3.googleusercontent.com/d/1NPceFslGWT3fUyWn6AGSqGJPxh0a4j1A",
@@ -162,7 +162,14 @@ const domeImages = [
   "https://lh3.googleusercontent.com/d/171SnLPC_GUIrhMmM6BCgfkuJMfys8lk2",
   "https://lh3.googleusercontent.com/d/1H7X58kIgkQM3zwNZzYLGPVohM5Qn6rDF",
   "https://lh3.googleusercontent.com/d/1I1tNxTFDiQBuwwHXkVgiXkW49FhAouQp",
-  "https://lh3.googleusercontent.com/d/1o0tS_P7X-gLPiw1Hix4gZd9rg3i1AZLC"
+  "https://lh3.googleusercontent.com/d/1o0tS_P7X-gLPiw1Hix4gZd9rg3i1AZLC",
+  "https://lh3.googleusercontent.com/d/151kmI4LQypjKjzhQatTQCO-aAXyGuBhE",
+  "https://lh3.googleusercontent.com/d/1QLoxtToMtlmg-ipEwkZmSlumXOUQN8xl",
+  "https://lh3.googleusercontent.com/d/1XibxVzxzjgvmI85XDUywtUpJTUus7bzM",
+  "https://lh3.googleusercontent.com/d/1-muYkqhKVHIFcPnOTRMuHckfveopxo9M",
+  "https://lh3.googleusercontent.com/d/1zaZHAGa2m57NF8IZXKgQfkCN6--SVy3I",
+  "https://lh3.googleusercontent.com/d/1RAbB85Awvx_M7HDwpeLTHFHe_hVhD5Ei",
+  "https://lh3.googleusercontent.com/d/18_7CMiYHoSYBhdpz3wpWKfoQkGwhUvof"
 ];
 
 // Active filter state
@@ -770,15 +777,21 @@ document.addEventListener("DOMContentLoaded", () => {
 const projectSubImages = {
   "comm-dsa-04": [
     "https://lh3.googleusercontent.com/d/1Jm0ZUy_oREO0t6ttfPWcnmf5jSZuWpvF",
-    "https://lh3.googleusercontent.com/d/1yNArVeNijD0ZdMs_b6gVzA4cDGZQrNDa",
+    "https://lh3.googleusercontent.com/d/1EsMLe08jkprzx3ZDo1GAcmzZH3N-Frpp",
     "https://lh3.googleusercontent.com/d/1BFzYFW7w2D_fSzHxGGXC0jP_9NLJ1k0O",
     "https://lh3.googleusercontent.com/d/1CkRmnq0K-ewBzy-uuVEjirTl0h6cE7BW"
   ],
   "res-dsa-02": [
-    "https://lh3.googleusercontent.com/d/1yNArVeNijD0ZdMs_b6gVzA4cDGZQrNDa",
-    "https://lh3.googleusercontent.com/d/1NPceFslGWT3fUyWn6AGSqGJPxh0a4j1A",
-    "https://lh3.googleusercontent.com/d/1O5txCTxKc9EoSV62XE9b09ds8eZtQ61r",
-    "https://lh3.googleusercontent.com/d/1QD35D6_0pT2a_j9vYk2IO5-BhrRbXrwc"
+    "https://lh3.googleusercontent.com/d/1EsMLe08jkprzx3ZDo1GAcmzZH3N-Frpp",
+    "https://lh3.googleusercontent.com/d/151kmI4LQypjKjzhQatTQCO-aAXyGuBhE",
+    "https://lh3.googleusercontent.com/d/1H6q1qNWQHacRX-hMgou8B1FiWhRQChA9",
+    "https://lh3.googleusercontent.com/d/1QLoxtToMtlmg-ipEwkZmSlumXOUQN8xl",
+    "https://lh3.googleusercontent.com/d/1XibxVzxzjgvmI85XDUywtUpJTUus7bzM",
+    "https://lh3.googleusercontent.com/d/1-muYkqhKVHIFcPnOTRMuHckfveopxo9M",
+    "https://lh3.googleusercontent.com/d/1zaZHAGa2m57NF8IZXKgQfkCN6--SVy3I",
+    "https://lh3.googleusercontent.com/d/1RAbB85Awvx_M7HDwpeLTHFHe_hVhD5Ei",
+    "https://lh3.googleusercontent.com/d/1iQmVJffURWt36pHSEUDtBVea6DohwNui",
+    "https://lh3.googleusercontent.com/d/18_7CMiYHoSYBhdpz3wpWKfoQkGwhUvof"
   ],
   "res-dsa-10": [
     "https://lh3.googleusercontent.com/d/1BFzYFW7w2D_fSzHxGGXC0jP_9NLJ1k0O",
@@ -850,7 +863,7 @@ const projectSubImages = {
     "https://lh3.googleusercontent.com/d/1BARiFPF1WqG6Gn9NG_aY6jQQ3LLCGsNV",
     "https://lh3.googleusercontent.com/d/1o0tS_P7X-gLPiw1Hix4gZd9rg3i1AZLC",
     "https://lh3.googleusercontent.com/d/1Jm0ZUy_oREO0t6ttfPWcnmf5jSZuWpvF",
-    "https://lh3.googleusercontent.com/d/1yNArVeNijD0ZdMs_b6gVzA4cDGZQrNDa"
+    "https://lh3.googleusercontent.com/d/1EsMLe08jkprzx3ZDo1GAcmzZH3N-Frpp"
   ],
   "comm-dsa-07": [
     "https://lh3.googleusercontent.com/d/1BNBKIOSfwDEegRlGUvlblYBZr-DZIuWB",
